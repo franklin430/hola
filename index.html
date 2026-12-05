@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Spotify — Reproductor web (demo no oficial)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegación">
+      <nav class="nav-panel">
+        <a class="brand" href="#" data-view="home" aria-label="Spotify, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="21" height="21">
+              <path d="M5 9.2c5.1-1.6 9.9-1.1 14 1.3M6 12.5c4.2-1.2 8.3-.8 11.7 1.1M7.2 15.6c3.2-.8 6.4-.5 9.1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Spotify
+        </a>
+        <div class="nav-links">
+          <a class="nav-link active" href="#" data-view="home">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5.3v-6.5h-4.4V21H4.5a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Inicio
+          </a>
+          <a class="nav-link" href="#" data-view="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Buscar
+          </a>
+        </div>
+      </nav>
+
+      <section class="library-panel" aria-label="Tu biblioteca">
+        <div class="library-heading">
+          <div class="library-title">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v16M9 5v14M14 4l2 16M19 5l1 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Tu biblioteca
+          </div>
+          <div class="library-actions">
+            <button type="button" data-action="create-playlist" aria-label="Crear playlist">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" data-action="toggle-library" aria-label="Comprimir biblioteca" aria-expanded="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="library-body">
+        <article class="prompt-card">
+          <h2>Crea tu primera playlist</h2>
+          <p>¡Es muy fácil! Te ayudamos a empezar.</p>
+          <button class="pill" type="button" data-action="create-playlist">Crear playlist</button>
+        </article>
+        <article class="prompt-card">
+          <h2>Descubre podcasts</h2>
+          <p>Encuentra historias y conversaciones para cada momento.</p>
+          <button class="pill" type="button" data-view="podcasts">Explorar podcasts</button>
+        </article>
+        <button class="language" type="button" data-action="language">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3c2.3 2.4 3.4 5.4 3.4 9s-1.1 6.6-3.4 9c-2.3-2.4-3.4-5.4-3.4-9S9.7 5.4 12 3Z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Español</span>
+        </button>
+        <div id="playlist-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="history" aria-label="Navegación del historial">
+          <button class="round-button" type="button" aria-label="Volver" data-action="back">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="round-button" type="button" aria-label="Avanzar" data-action="forward">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="account-actions">
+          <button class="signup" type="button" data-action="signup">Regístrate</button>
+          <button class="pill login" type="button" data-action="login">Iniciar sesión</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <h1>Buenas noches</h1>
+        <div class="quick-grid" aria-label="Accesos rápidos">
+          <a class="quick-card" href="#" data-item="Éxitos para hoy"><span class="quick-art"></span>Éxitos para hoy</a>
+          <a class="quick-card" href="#" data-item="Descubrimientos"><span class="quick-art"></span>Descubrimientos</a>
+          <a class="quick-card" href="#" data-item="Sonidos tranquilos"><span class="quick-art"></span>Sonidos tranquilos</a>
+          <a class="quick-card" href="#" data-item="Ritmos latinos"><span class="quick-art"></span>Ritmos latinos</a>
+          <a class="quick-card" href="#" data-item="En tendencia"><span class="quick-art"></span>En tendencia</a>
+          <a class="quick-card" href="#" data-item="Para concentrarse"><span class="quick-art"></span>Para concentrarse</a>
+        </div>
+
+        <section>
+          <div class="section-heading">
+            <h2>Hecho para ti</h2>
+            <a href="#" data-view="search">VER TODO</a>
+          </div>
+          <div class="album-grid">
+            <article class="album-card" tabindex="0" role="button" data-item="Tu mezcla diaria"><div class="cover" aria-hidden="true"></div><h3>Tu mezcla diaria</h3><p>Una selección personal para acompañar tu día.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Nuevos descubrimientos"><div class="cover" aria-hidden="true"></div><h3>Nuevos descubrimientos</h3><p>Artistas y sonidos que podrían gustarte.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Un momento tranquilo"><div class="cover" aria-hidden="true"></div><h3>Un momento tranquilo</h3><p>Música suave para bajar el ritmo.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Ruta alternativa"><div class="cover" aria-hidden="true"></div><h3>Ruta alternativa</h3><p>Nuevas ideas para salir de la rutina.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Voces cercanas"><div class="cover" aria-hidden="true"></div><h3>Voces cercanas</h3><p>Conversaciones para escuchar sin prisa.</p></article>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h2>Sonidos para explorar</h2>
+            <a href="#" data-view="search">VER TODO</a>
+          </div>
+          <div class="album-grid">
+            <article class="album-card" tabindex="0" role="button" data-item="El pulso de la ciudad"><div class="cover" aria-hidden="true"></div><h3>El pulso de la ciudad</h3><p>Una mezcla de sonidos nuevos y familiares.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Color de tarde"><div class="cover" aria-hidden="true"></div><h3>Color de tarde</h3><p>Melodías cálidas para cualquier momento.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Frecuencia abierta"><div class="cover" aria-hidden="true"></div><h3>Frecuencia abierta</h3><p>Ideas frescas de todas partes.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Pequeñas pausas"><div class="cover" aria-hidden="true"></div><h3>Pequeñas pausas</h3><p>Un espacio para respirar y escuchar.</p></article>
+            <article class="album-card" tabindex="0" role="button" data-item="Otro paisaje"><div class="cover" aria-hidden="true"></div><h3>Otro paisaje</h3><p>Déjate llevar por algo diferente.</p></article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <aside class="player-bar is-idle" id="player-bar" aria-label="Reproductor">
+    <div class="now-playing">
+      <div class="now-cover" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 9.2c5.1-1.6 9.9-1.1 14 1.3M6 12.5c4.2-1.2 8.3-.8 11.7 1.1M7.2 15.6c3.2-.8 6.4-.5 9.1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="now-copy">
+        <strong id="track-title">Elige una colección</strong>
+        <span id="track-subtitle">Muestra de audio local</span>
+      </div>
+    </div>
+    <div class="player-center">
+      <div class="player-controls">
+        <button type="button" id="shuffle-button" aria-label="Reproducción aleatoria" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M16 3h5v5M4 20 20 4M21 16v5h-5M4 4l5 5m4 4 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="previous-button" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 5v14M19 6l-9 6 9 6V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="play-toggle" type="button" id="play-button" aria-label="Reproducir">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 12 7-12 7V5Z"/></svg>
+        </button>
+        <button type="button" id="next-button" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M18 5v14M5 6l9 6-9 6V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="repeat-button" aria-label="Repetir colección" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <label class="timeline">
+        <span id="elapsed-time">0:00</span>
+        <input id="seek-bar" type="range" min="0" max="35" value="0" aria-label="Progreso de reproducción">
+        <span>0:35</span>
+      </label>
+    </div>
+    <label class="volume-control">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <input id="volume-control" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Volumen">
+    </label>
+  </aside>
+
+  <aside class="preview-banner" aria-label="Invitación a registrarse">
+    <div class="banner-copy">
+      <strong>Spotify · Demo no oficial</strong>
+      <p>Proyecto independiente, no afiliado a Spotify ni conectado a su música o cuentas.</p>
+    </div>
+    <button class="pill" type="button" data-action="about">Sobre esta demo</button>
+  </aside>
+  <dialog class="modal" id="action-dialog" aria-labelledby="dialog-title">
+    <form class="modal-content" id="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-message"></div>
+      <div id="dialog-fields"></div>
+      <div class="modal-actions">
+        <button class="secondary" type="button" data-action="close-dialog">Cerrar</button>
+        <button type="submit" id="dialog-submit">Aceptar</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
